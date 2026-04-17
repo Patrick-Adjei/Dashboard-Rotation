@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Rotation ohne iframe</title>
+</head>
+<body>
+<script>
+  const dashboards = [
+    "https://app.klipfolio.com/published/2d5700956f5b384b8a2b7aa919063043/modi-kleben--produktionsmenge-der-aktuellen-kw",
+    "https://app.klipfolio.com/published/5b08774dadcca7a129d5656cfd6e39b5/modi--ressourcenabgleich--h0601-mitarbeiter-lasermarkieren",
+    "https://app.klipfolio.com/published/792c3b29d6b0546b59d83f4982879ff7/modi-kleben--jahresverlauf-produktionsmengen"
+  ];
+
+  const intervalMs = 5000;
+
+  function getIndex() {
+    const raw = localStorage.getItem("dashboardIndex");
+    const parsed = Number(raw);
+    return Number.isInteger(parsed) && parsed >= 0 ? parsed % dashboards.length : 0;
+  }
+
+  function setIndex(index) {
+    localStorage.setItem("dashboardIndex", String(index % dashboards.length));
+  }
+
+  function rotateToNext() {
+    const currentIndex = getIndex();
+    const nextIndex = (currentIndex + 1) % dashboards.length;
+    setIndex(nextIndex);
+    window.location.href = dashboards[currentIndex];
+  }
+
+  setTimeout(rotateToNext, intervalMs);
+  rotateToNext();
+</script>
+</body>
+</html>
